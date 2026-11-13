@@ -3,9 +3,9 @@
 cask "garlic" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.3.5"
-  sha256 arm:   "065488caa4aaae466320687ef8306a55b1580b1da084314f24e3d3bcb81cc13f",
-         intel: "3e54020886a1ae1957516fbf4126e6a1e48543f71ea49fe8981e6951160fabda"
+  version "0.4.0"
+  sha256 arm:   "818dceae0957b79ff5cd4011cc218e4be0b4e3dd4700eb95f1e13907bae7afa0",
+         intel: "47d9b3652e6f738b49650e75ce188e5cb083ace4b875c991d28f1f613d048586"
 
   url "https://github.com/justanotherspy/garlic/releases/download/v#{version}/garlic-#{arch}-apple-darwin.tar.gz"
   name "garlic"
@@ -31,8 +31,11 @@ cask "garlic" do
   end
 
   caveats <<~EOS
-    garlic hooks into Claude Code. To install the hooks, run:
-      garlic setup
+    garlic works through its Claude Code plugin. In Claude Code, run:
+      /plugin marketplace add justanotherspy/claude-plugins
+      /plugin install garlic@justanotherspy
+    Run `garlic setup` to set your preferences. Without the plugin,
+    `garlic setup --hooks` installs plain hooks instead.
   EOS
 
   zap trash: "~/.garlic"
