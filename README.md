@@ -4,19 +4,16 @@ A [Homebrew](https://brew.sh) tap for my command-line tools.
 
 ## Usage
 
-Add the tap once:
-
-```sh
-brew tap justanotherspy/tap
-```
-
-Then install any of the casks below:
+Install any of the casks below by its full name:
 
 ```sh
 brew install --cask justanotherspy/tap/sproot
 ```
 
-After the tap is added you can also use the short name, e.g. `brew install --cask sproot`.
+That adds the tap and [trusts](https://docs.brew.sh/Tap-Trust) that one cask.
+Use the full name for the first install: since version 6, Homebrew refuses the
+short one for a cask from a third-party tap that was not trusted yet. After that
+the short name works.
 
 ## Available casks
 
@@ -75,6 +72,7 @@ release.
 If you ever need to validate a cask locally:
 
 ```sh
+brew trust --cask justanotherspy/tap/sproot
 brew style justanotherspy/tap
 brew audit --cask --online justanotherspy/tap/sproot
 brew install --cask justanotherspy/tap/sproot
