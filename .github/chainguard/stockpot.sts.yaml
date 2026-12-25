@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.TrustPolicy.json
+
+# Lets the cask job of stockpot's Release workflow (environment: release)
+# mint a short-lived, tap-scoped token to push its generated cask here.
+# That job only runs once the environment's required reviewer has approved
+# the deployment, so a token is never minted for an unapproved release.
+#
+# stockpot was created after 2026-07-15, so it issues GitHub's immutable
+# subject, with the owner's and the repository's numeric IDs in it. A renamed
+# or re-created repository can never match.
+issuer: https://token.actions.githubusercontent.com
+subject: repo:justanotherspy@4822513/stockpot@1511142973:environment:release
+
+permissions:
+  contents: write

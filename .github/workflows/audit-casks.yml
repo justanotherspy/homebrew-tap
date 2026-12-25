@@ -34,6 +34,15 @@ jobs:
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
 
+      # Since version 6 Homebrew loads nothing from a third-party tap it was
+      # not told to trust, so without this every check below refuses every
+      # cask. It trusts the casks one by one, for this runner only.
+      - name: Trust the casks
+        run: |
+          for cask in "$GITHUB_WORKSPACE"/Casks/*.rb; do
+            brew trust --cask "justanotherspy/tap/$(basename "$cask" .rb)"
+          done
+
       # Blocking integrity check: re-download each cask's artifact and verify
       # its sha256. This is the core supply-chain check and does not enforce the
       # official-repo conventions the auto-generated casks intentionally skip.
